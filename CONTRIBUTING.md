@@ -180,6 +180,13 @@ When commits following the conventional format are merged to `main` and affect:
 
 The package will be automatically versioned, tagged, and published to PyPI.
 
+## Dependency Updates
+
+Dependencies for the web apps under `examples/Web Apps/` are updated by
+[Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates),
+configured in [.github/dependabot.yml](.github/dependabot.yml):
+
+
 ## Security scanning
 
 **Contributors within NI/Emerson**: See the
