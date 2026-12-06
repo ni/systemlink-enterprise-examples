@@ -195,32 +195,6 @@ jobs:
           name: ${{ env.APP_NAME }}-build
           path: ${{ env.APP_DIR }}/build
 
-  cache-slcli:
-    if:
-      github.repository_owner == 'ni' && startsWith(github.ref,
-      'refs/heads/main')
-    runs-on: ubuntu-latest
-    outputs:
-      cache-key: slcli-homebrew
-    steps:
-      - name: Restore Homebrew cache
-        uses: actions/cache@v5
-        with:
-          path: /home/linuxbrew/.linuxbrew
-          key: brew-cache-${{ runner.os }}-slcli
-
-      - name: Ensure slcli is installed
-        run: |
-          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew tap ni-kismet/homebrew-ni
-          if ! command -v slcli &>/dev/null; then
-            brew install slcli
-          fi
-          echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
-
-      - name: Verify slcli
-        run: slcli --version
-
   generate-combined-matrix:
     runs-on: ubuntu-latest
     outputs:
@@ -261,7 +235,7 @@ jobs:
         github.repository_owner == 'ni' &&
         startsWith(github.ref, 'refs/heads/main') &&
         needs.generate-combined-matrix.outputs.is-empty != 'true'
-    needs: [build-node, build-blazor, cache-slcli, generate-combined-matrix]
+    needs: [build-node, build-blazor, generate-combined-matrix]
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -285,14 +259,16 @@ jobs:
           name: ${{ env.APP_NAME }}-build
           path: "${{ env.APP_DIR }}/build"
 
-      - name: Restore Homebrew-slcli from cache
-        uses: actions/cache@v5
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
-          path: /home/linuxbrew/.linuxbrew
-          key: brew-cache-${{ runner.os }}-slcli
+          python-version: "3.12"
 
-      - name: Add slcli to PATH
-        run: echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
+      - name: Install slcli
+        run: pip install systemlink-cli
+
+      - name: Verify slcli
+        run: slcli --version
 
       - name: Package into .nipkg
         working-directory: ${{ env.APP_DIR }}
