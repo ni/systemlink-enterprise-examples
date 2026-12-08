@@ -180,6 +180,12 @@ When commits following the conventional format are merged to `main` and affect:
 
 The package will be automatically versioned, tagged, and published to PyPI.
 
+## Dependency Updates
+
+Dependencies for the web apps under `examples/Web Apps/` are updated by
+[Renovate](https://docs.renovatebot.com/), configured in
+[.github/renovate.json5](.github/renovate.json5):
+
 ## Security scanning
 
 **Contributors within NI/Emerson**: See the

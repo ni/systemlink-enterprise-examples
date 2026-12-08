@@ -1,0 +1,17 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  enabledManagers: ["npm", "nuget"],
+  includePaths: ["examples/Web Apps/**"],
+  schedule: ["before 6am on monday"],
+  semanticCommits: "enabled",
+  semanticCommitType: "chore",
+  semanticCommitScope: null,
+  prConcurrentLimit: 10,
+  packageRules: [
+    {
+      // One grouped PR per app directory, matching Dependabot's per-directory groups.
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "minor and patch updates {{packageFileDir}}",
+    },
+  ],
+}
